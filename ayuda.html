@@ -41,6 +41,20 @@ function answer(raw){
   if(s.includes(norm(code))||s.includes(norm(name))){
    const first=EPS.find(e=>e.show===code);
    return `${name} tiene ${c[code]} episodios en WOTOSC. Empieza con "${first.title}". <a href="index.html">Ir a la web y buscarlo →</a>`;}}
+
+ const MOODS=[[/gracioso|divertido|reir|comedia/,'AB','Animatic Battle: caos y comedia pura, 5 episodios. O BFM, que está bien rara.'],
+ [/espanol|mexicano|mi idioma/,'BFM','BFM es el object show en español de la casa, 9 episodios y temporada 2 empezando.'],
+ [/corto|rapido|poco tiempo/,'THANOS','THANOS tiene 1 episodio por ahora. O MOSS y GGG, 2 cada uno.'],
+ [/clasico|viejo|2012|original/,'MAYHEM','Object Mayhem e Inanimate Fight-Out, los dos de 2012, clásicos de la comunidad.'],
+ [/terror|miedo|oscuro|raro|weird/,'ONE','ONE es el raro e inquietante. O BURNER si quieres algo cortito y extraño.'],
+ [/largo|maraton|muchos episodios/,'TDOS','The Daily Object Show tiene 69 episodios. BFDI tiene 123 si quieres maratón serio.'],
+ [/nuevo|reciente|moderno/,'BFM','Lo más nuevo es BFM 7, de Navidad. Y THANOS, que va empezando.'],
+ [/terminado|completo|final/,'EE','Excellent Entities está completo con sus temporadas. ONE también cerró su historia.']];
+ for(const [re,code,txt] of MOODS){if(re.test(s)&&( /recomiend|quiero|busco|algo|que veo/.test(s)))return txt+' 🍊 <a href="index.html">Ir a la web →</a>';}
+ if(/episodio.*(llama|titulo)|busca.*episodio/.test(s)){
+  const words=s.replace(/busca|episodio|que|se|llama|el|la|de/g,'').trim();
+  const hits=EPS.filter(e=>norm(e.title).includes(words)).slice(0,5);
+  if(hits.length)return 'Encontré estos: 🍊\n'+hits.map(e=>'• '+e.title).join('\n')+'\n<a href="index.html">Buscarlos en la web →</a>';}
  if(/recomiend|que veo|no se que ver/.test(s)){const code=shows[Math.floor(Math.random()*shows.length)];
   return `Prueba con ${NAMES[code]||code}: tiene ${c[code]} episodios esperándote. 🍊 <a href="index.html">Ir a verlo →</a>`;}
  if(/favorit/.test(s))return 'Toca la estrella ⭐ de cualquier episodio y queda en tus favoritos. Los ves desde el menú ☰ → Ver Favoritos. Si entras con Google, se guardan en tu cuenta.';
@@ -71,7 +85,7 @@ function answer(raw){
  if(/hola|buenas|hey/.test(s))return '¡Hola! 🍊 Soy JN. Pregúntame cuántos episodios hay, por un show o pídeme una recomendación.';
  if(/gracias/.test(s))return '¡De nada! Para eso estoy, bien exprimido y listo. 🍊';
  if(/buscar|encuentra/.test(s))return 'En la página principal hay un buscador arriba: escribe parte del título y salen los episodios. También puedes usar los filtros por show, y el botón + muestra los demás.';
- return 'Mmm, eso no lo sé todavía 🍊 Prueba con: "¿cuántos episodios hay?", "¿cuántos tiene BFDI?", "recomiéndame un show" o "¿cómo guardo favoritos?".';
+ return 'Esa sí no me la sé todavía 🍊 Soy un bot programado, no una IA. Prueba preguntarme por un show, una recomendación (gracioso, corto, en español, clásico...), una suma o algo de la web. Y si es muy específico, pregúntale a Dylan, el admin.';
 }
 function ask(t){if(!t.trim())return;add(t.replace(/</g,'&lt;'),'me');setTimeout(()=>add(answer(t),'jn'),350);}
 document.getElementById('send').onclick=()=>{const q=document.getElementById('q');ask(q.value);q.value='';};
