@@ -7,7 +7,7 @@ anything but doing my homework.
 
 **Versión 4.5** · **777 episodios** · **44 filtros de show** · Actualizado el 24 de diciembre de 2026
 
-🌐 **Web:** https://alex2763loco.github.io/osc/
+🌐 **Web:** https://alex2763loco.github.io/WOTOSC/
 
 ---
 
