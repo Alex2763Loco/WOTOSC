@@ -49,6 +49,25 @@ function answer(raw){
  if(/musica|cancion/.test(s))return 'La música de fondo es de Kevin MacLeod y se prende en Configuración → Sonido. Se pausa sola cuando reproduces un episodio.';
  if(/quien.*(hizo|creo)|creador|dueno/.test(s))return 'WOTOSC la creó Dylan, con Pin de co-programadora. Está todo en la página de Créditos. 📌';
  if(/jn|jugo|naranja|quien eres/.test(s))return '¡Soy Jugo de Naranja, JN para los cuates! 🍊 La mascota oficial del centro de consultas de WOTOSC.';
+
+ if(/cuanto es|suma|resta|multiplica|divide|[0-9]\s*[\+\-\*\/x]\s*[0-9]/.test(s)){
+  const m=s.replace(/,/g,'.').match(/(-?\d+(?:\.\d+)?)\s*([\+\-\*\/x])\s*(-?\d+(?:\.\d+)?)/);
+  if(m){const a=parseFloat(m[1]),b=parseFloat(m[3]);let r;
+   if(m[2]==='+')r=a+b;else if(m[2]==='-')r=a-b;else if(m[2]==='/' )r=b===0?null:a/b;else r=a*b;
+   return r===null?'Eso no se puede, dude: dividir entre cero explota el vaso 🍊':`${a} ${m[2]==='x'?'×':m[2]} ${b} = ${Math.round(r*10000)/10000} 🍊`;}}
+ if(/mis favoritos|cuantos favoritos tengo/.test(s)){const f=JSON.parse(localStorage.getItem('osc_favs')||'[]');return `Tienes ${f.length} episodios en favoritos ⭐`;}
+ if(/cuantos.*vistos|mis vistos/.test(s)){const w=JSON.parse(localStorage.getItem('osc_watched')||'[]');return `Llevas ${w.length} episodios marcados como vistos de ${EPS.length}. ¡Vas bien! 🍊`;}
+ if(/iniciar sesion|login|cuenta|invitado|google/.test(s))return 'Al entrar por primera vez eliges: iniciar sesión con Google (tus favoritos se guardan en tu cuenta) o entrar como invitado (se guardan solo en este navegador). WOTOSC nunca ve tu contraseña.';
+ if(/idioma|ingles|english/.test(s))return 'El idioma se cambia en Configuración → Apariencia → Idioma: español o inglés.';
+ if(/tema|oscuro|claro|modo/.test(s))return 'El tema claro/oscuro se cambia en Configuración → Apariencia.';
+ if(/volumen|sonido|pop/.test(s))return 'El volumen de la interfaz y el pop de los botones se ajustan en Configuración → Sonido.';
+ if(/continuar viendo|donde me quede|ultimo episodio/.test(s))return 'Arriba de la página principal sale "Continuar viendo" con el último episodio que reprodujiste. 🍊';
+ if(/perfil/.test(s))return 'Tu Perfil está en el menú ☰: tu foto, desde cuándo eres usuario, favoritos y vistos.';
+ if(/novedades|actualizacion|nuevo/.test(s))return 'Las actualizaciones están en el menú ☰ → Novedades. La última: ¡777 episodios! 🎰';
+ if(/creditos/.test(s))return 'Los créditos están en el menú ☰ → Créditos: Dylan creador, Pin co-programadora y la música de Kevin MacLeod.';
+ if(/filtro|boton \+|mas shows/.test(s))return 'Los filtros por show están arriba. El botón + despliega los demás en cascada y el − los esconde.';
+ if(/error|no funciona|falla|bug|no carga/.test(s))return 'Si algo no carga, recarga la página. Si un episodio dice "video no disponible", avísale a Dylan, el admin, y se corrige el código. 🍊';
+ if(/777|numero de la suerte/.test(s))return '777 es el número de la suerte de WOTOSC 🎰 Dylan lo dijo cuando íbamos en 222: "solo 555 más". Y llegamos.';
  if(/hola|buenas|hey/.test(s))return '¡Hola! 🍊 Soy JN. Pregúntame cuántos episodios hay, por un show o pídeme una recomendación.';
  if(/gracias/.test(s))return '¡De nada! Para eso estoy, bien exprimido y listo. 🍊';
  if(/buscar|encuentra/.test(s))return 'En la página principal hay un buscador arriba: escribe parte del título y salen los episodios. También puedes usar los filtros por show, y el botón + muestra los demás.';
