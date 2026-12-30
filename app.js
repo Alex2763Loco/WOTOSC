@@ -795,18 +795,45 @@ document.addEventListener('DOMContentLoaded', function() {
     var header = document.querySelector('header');
     if (header) header.appendChild(banner);
     var emojis = Array.from(celeb[1]);
-    var layer = document.createElement('div');
-    layer.id = 'celebration-layer';
-    for (var i = 0; i < 36; i++) {
-      var s = document.createElement('span');
-      s.textContent = emojis[i % emojis.length];
-      s.style.left = (Math.random() * 100) + 'vw';
-      s.style.fontSize = (14 + Math.random() * 22) + 'px';
-      s.style.animationDuration = (6 + Math.random() * 8) + 's';
-      s.style.animationDelay = (-Math.random() * 12) + 's';
-      layer.appendChild(s);
+    // Emoji grande flotante: al darle clic explota en los emojis del festejo
+    var big = document.createElement('button');
+    big.id = 'celebration-emoji';
+    big.type = 'button';
+    big.title = celeb[0] + ' (¡dame clic!)';
+    big.textContent = emojis[0];
+    big.addEventListener('click', function() { burst(big, emojis); });
+    document.body.appendChild(big);
+    // Boton ¿Jugar? abajo a la izquierda
+    var play = document.createElement('a');
+    play.id = 'celebration-play';
+    play.href = 'juego.html';
+    play.textContent = '🎮 ¿Jugar?';
+    document.body.appendChild(play);
+  }
+
+  function burst(origin, emojis) {
+    var rect = origin.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    for (var i = 0; i < 40; i++) {
+      (function() {
+        var s = document.createElement('span');
+        s.className = 'celebration-particle';
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = cx + 'px'; s.style.top = cy + 'px';
+        s.style.fontSize = (16 + Math.random() * 26) + 'px';
+        document.body.appendChild(s);
+        var vx = (Math.random() - 0.5) * 14;
+        var vy = -(7 + Math.random() * 9); // hacia arriba
+        var x = cx, y = cy, rot = 0, vr = (Math.random() - 0.5) * 24;
+        var timer = setInterval(function() {
+          vy += 0.45; // gravedad: suben y luego caen
+          x += vx; y += vy; rot += vr;
+          s.style.left = x + 'px'; s.style.top = y + 'px';
+          s.style.transform = 'translate(-50%,-50%) rotate(' + rot + 'deg)';
+          if (y > window.innerHeight + 60) { clearInterval(timer); s.remove(); }
+        }, 16);
+      })();
     }
-    document.body.appendChild(layer);
   }
 
   // ---------- Reloj esquina superior izquierda ----------
@@ -898,6 +925,7 @@ document.addEventListener('mouseover', function(e) {
         var layer = document.getElementById('celebration-layer');
         var banner = document.getElementById('celebration-banner');
         if (layer) layer.remove();
+        ['celebration-emoji','celebration-play'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove();});
         if (banner) banner.remove();
         updateEffectsBtn();
       }
