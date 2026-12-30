@@ -622,6 +622,11 @@ document.addEventListener('DOMContentLoaded', function() {
     var last = null;
     try { last = JSON.parse(localStorage.getItem('osc_last') || 'null'); } catch(e) {}
     if (!last || !last.youtubeId) { box.hidden = true; box.innerHTML = ''; return; }
+    if (localStorage.getItem('osc_hide_watched') === 'on') {
+      var seen = [];
+      try { seen = JSON.parse(localStorage.getItem('osc_watched') || '[]'); } catch(e) {}
+      if (seen.indexOf(last.youtubeId) !== -1) { box.hidden = true; box.innerHTML = ''; return; }
+    }
     box.hidden = false;
     box.innerHTML =
        '<h2>' + (window.oscLang === 'en' ? '▶ Continue watching' : '▶ Continuar viendo') + '</h2>' +
