@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugerir ideas · WOTOSC</title>
+<meta name="description" content="Sugiere ideas para WOTOSC: shows, funciones y mejoras para Dylan y Pin.">
+<link rel="canonical" href="https://alex2763loco.github.io/WOTOSC/ideas.html">
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#0f0f12;color:#f2f2f2;text-align:center}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  a.back{color:#00e676;text-decoration:none;font-weight:bold}
+  h1{margin:14px 0 6px}
+  p.sub{opacity:.85}
+  textarea{width:100%;min-height:150px;border-radius:14px;border:2px solid #00e676;background:#17171d;color:#f2f2f2;padding:14px;font-size:1rem;font-family:inherit;resize:vertical}
+  button{margin-top:14px;font-size:1.05rem;font-weight:bold;padding:12px 28px;border-radius:999px;border:2px solid #00e676;background:#1c1c22;color:#00e676;cursor:pointer}
+  button:disabled{opacity:.5;cursor:wait}
+  #msg{min-height:1.5em;font-weight:bold;margin-top:14px}
+  .nota{opacity:.7;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Volver a wotOSC</a>
+  <h1>💡 Sugerir ideas</h1>
+  <p class="sub">¿Un show que falta? ¿Una función nueva? ¿Algo que se ve raro?<br>Escríbelo aquí y Dylan y Pin lo leen. 🍊</p>
+  <textarea id="idea" maxlength="1000" placeholder="Mi idea es..."></textarea>
+  <br>
+  <button id="send">¿Confirmar sugerencia?</button>
+  <p id="msg"></p>
+  <p class="nota">No escribas datos personales: nada de contraseñas, correos ni direcciones. Solo tu idea.</p>
+</div>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDcUdBkyrT6jyV-w1hycZ25tMFR3JAk5eE",
+  authDomain: "wotosc-66c47.firebaseapp.com",
+  projectId: "wotosc-66c47",
+  storageBucket: "wotosc-66c47.firebasestorage.app",
+  messagingSenderId: "252026023370",
+  appId: "1:252026023370:web:cf217f507607ffa0bc3333",
+  measurementId: "G-F23DFYVPLF"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+var usuario = 'invitado';
+firebase.auth().onAuthStateChanged(function(user){
+  if (user) usuario = user.displayName || 'usuario registrado';
+});
+var btn = document.getElementById('send');
+var msg = document.getElementById('msg');
+btn.onclick = function(){
+  var texto = document.getElementById('idea').value.trim();
+  if (!texto) { msg.textContent = '✍️ Escribe tu idea primero, dude.'; return; }
+  btn.disabled = true;
+  msg.textContent = 'Enviando... 🍊';
+  db.collection('sugerencias').add({
+    texto: texto.slice(0,1000),
+    usuario: usuario,
+    fecha: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    msg.textContent = '🎉 ¡Sugerencia enviada! Dylan y Pin la van a leer. Gracias, dude.';
+    document.getElementById('idea').value = '';
+    btn.disabled = false;
+  }).catch(function(e){
+    msg.textContent = 'Uy, no se pudo enviar 😿 Avísale a Dylan, el admin.';
+    btn.disabled = false;
+  });
+};
+</script>
+</body>
+</html>
