@@ -87,11 +87,13 @@ function answer(raw){
  if(/buscar|encuentra/.test(s))return 'En la página principal hay un buscador arriba: escribe parte del título y salen los episodios. También puedes usar los filtros por show, y el botón + muestra los demás.';
  return 'Esa sí no me la sé todavía 🍊 Soy un bot programado, no una IA. Prueba preguntarme por un show, una recomendación (gracioso, corto, en español, clásico...), una suma o algo de la web. Y si es muy específico, pregúntale a Dylan, el admin.';
 }
+let HISTORIAL=[];
+function recordar(rol,texto){HISTORIAL.push({rol:rol,texto:String(texto).slice(0,500)});if(HISTORIAL.length>12)HISTORIAL=HISTORIAL.slice(-12);}
 async function ask(t){if(!t.trim())return;add(t.replace(/</g,'&lt;'),'me');
- try{const r=await fetch('https://jn-wotosc.sereligioso.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pregunta:t})});
+ try{const r=await fetch('https://jn-wotosc.sereligioso.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pregunta:t,historial:HISTORIAL})});
  const d=await r.json();
- if(d.respuesta&&!/no respondió/.test(d.respuesta)){add(d.respuesta.replace(/</g,'&lt;'),'jn');return;}}catch(e){}
- setTimeout(()=>add(answer(t),'jn'),350);}
+ if(d.respuesta&&!/no respondió/.test(d.respuesta)){add(d.respuesta.replace(/</g,'&lt;'),'jn');recordar('user',t);recordar('model',d.respuesta);return;}}catch(e){}
+ setTimeout(()=>{const a=answer(t);add(a,'jn');recordar('user',t);recordar('model',a);},350);}
 document.getElementById('send').onclick=()=>{const q=document.getElementById('q');ask(q.value);q.value='';};
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click();});
 document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>ask(b.textContent));
