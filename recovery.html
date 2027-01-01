@@ -10,7 +10,8 @@
   if(sessionStorage.getItem('osc_secret_ok')!=='1'){location.replace('index.html');return;}
   fetch('episodes.json?v='+Date.now(),{cache:'no-store'}).then(function(x){return x.json();}).then(function(eps){
     var watched=[]; try{watched=JSON.parse(localStorage.getItem('osc_watched')||'[]');}catch(e){}
-    var ok=eps.filter(function(e){return e.show==='BFDI'||e.show==='II';}).every(function(e){return watched.indexOf(e.youtubeId)!==-1;});
+    var favs=[]; try{favs=JSON.parse(localStorage.getItem('osc_favs')||'[]');}catch(e){}
+    var ok=eps.filter(function(e){return e.show==='BFDI'||e.show==='II';}).every(function(e){return watched.indexOf(e.youtubeId)!==-1;}) && favs.indexOf('cZkHxNNpU_A')!==-1;
     if(!ok) location.replace('index.html');
   }).catch(function(){location.replace('index.html');});
 })();

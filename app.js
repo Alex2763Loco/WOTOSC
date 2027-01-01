@@ -516,7 +516,9 @@ document.addEventListener('DOMContentLoaded', function() {
       var required = allEpisodes.filter(function(ep) { return ep.show === 'BFDI' || ep.show === 'II'; });
       var watchedNow = [];
       try { watchedNow = JSON.parse(localStorage.getItem('osc_watched') || '[]'); } catch(err) {}
-      var complete = required.length > 0 && required.every(function(ep) { return watchedNow.indexOf(ep.youtubeId) !== -1; });
+      var favsNow = [];
+      try { favsNow = JSON.parse(localStorage.getItem('osc_favs') || '[]'); } catch(err) {}
+      var complete = required.length > 0 && required.every(function(ep) { return watchedNow.indexOf(ep.youtubeId) !== -1; }) && favsNow.indexOf('cZkHxNNpU_A') !== -1;
       if (!complete) return;
       secretAsked = true;
       var en = (localStorage.getItem('osc_lang') || 'es') === 'en';
