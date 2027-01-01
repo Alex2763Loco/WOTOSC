@@ -962,3 +962,44 @@ document.addEventListener('mouseover', function(e) {
     window.applyLang();
   });
 })();
+
+/* Easter egg SEASON17!! (diseño de Dylan) */
+(function() {
+  var clockTaps = 0, armed = false, stars = 0;
+  function spawnStar() {
+    if (stars >= 100) return;
+    stars++;
+    var s = document.createElement('div');
+    s.textContent = '⭐';
+    s.style.cssText = 'position:fixed;font-size:44px;z-index:9999;cursor:pointer;user-select:none;line-height:1;';
+    var x = Math.random() * (window.innerWidth - 60), y = Math.random() * (window.innerHeight - 60);
+    var vx = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 3);
+    var vy = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 3);
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.addEventListener('click', function() { spawnStar(); });
+    document.body.appendChild(s);
+    (function move() {
+      x += vx; y += vy;
+      if (x <= 0 || x >= window.innerWidth - 50) vx = -vx;
+      if (y <= 0 || y >= window.innerHeight - 50) vy = -vy;
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      requestAnimationFrame(move);
+    })();
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    var clock = document.getElementById('clock-box');
+    if (clock) clock.addEventListener('click', function() { clockTaps++; });
+    var watched = document.getElementById('watched-btn');
+    if (watched) watched.addEventListener('click', function() {
+      if (clockTaps >= 2 && clockTaps <= 7) armed = true;
+      clockTaps = 0;
+    });
+    var search = document.getElementById('search-input');
+    if (search) search.addEventListener('input', function() {
+      if (armed && search.value === 'SEASON17!!') {
+        armed = false;
+        spawnStar();
+      }
+    });
+  });
+})();
