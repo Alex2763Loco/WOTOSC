@@ -528,3 +528,5 @@ header p {
 .continue-embed { width: 240px; max-width: 55vw; aspect-ratio: 16/9; border-radius: 10px; }
 .continue-info strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
 .continue-info span { color: var(--text-secondary); font-size: .85rem; }
+
+.hide-titles .card h3 { display: none; }

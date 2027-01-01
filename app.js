@@ -6,7 +6,7 @@ if (!localStorage.getItem('osc_entered') && !/googlebot|bingbot|duckduckbot/i.te
 // Música de fondo Kevin MacLeod
 var bgTracks = ['New Friendly','Radio Martini','Shiny Tech','Rocket','Chee Zee Cave'];
 var bgAudio = new Audio();
-bgAudio.volume = 0.5;
+bgAudio.volume = parseFloat(localStorage.getItem('osc_music_volume') || '0.5');
 bgAudio.preload = 'auto';
 function syncBgVolume(v) { bgAudio.volume = Math.min(1, Math.max(0, v)); }
 var bgOn = false;
@@ -31,6 +31,7 @@ function stopBgMusic() {
   if (np) { np.textContent = ''; np.style.display = 'none'; }
 }
 document.addEventListener('DOMContentLoaded', function() {
+  if (localStorage.getItem('osc_hide_titles') === 'on') document.body.classList.add('hide-titles');
   var btn = document.getElementById('bg-music-btn');
   if (!btn) return;
   btn.addEventListener('click', function() {

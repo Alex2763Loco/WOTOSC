@@ -55,6 +55,8 @@
       <button id="lang-btn">🌐 Language: Español</button></div>
     <div class="row"><div><strong>Ocultar los ya vistos</strong><p>Esconde los episodios marcados con ✅</p></div>
       <button id="hide-watched-btn">🙈 OFF</button></div>
+    <div class="row"><div><strong>Ocultar títulos</strong><p>Las tarjetas solo con miniatura, sin el título largo</p></div>
+      <button id="hide-titles-btn">🏷️ OFF</button></div>
   </section>
 
   <section>
@@ -63,6 +65,8 @@
       <input type="range" id="volume" min="0" max="1" step="0.05" value="0.15"></div>
     <div class="row"><div><strong id="t-music">Música de fondo</strong><p id="d-music">Kevin MacLeod, suena al entrar a wotOSC</p></div>
       <button id="music-btn">🎵 OFF</button></div>
+    <div class="row"><div><strong>Volumen de la música</strong><p>Qué tan fuerte suena la música de fondo</p></div>
+      <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.5"></div>
   </section>
 
   <section>
@@ -167,6 +171,17 @@ hwBtn.onclick=function(){
   else localStorage.setItem('osc_hide_watched','on');
   hwLabel();
 };
+var htBtn=document.getElementById('hide-titles-btn');
+function htLabel(){htBtn.textContent=localStorage.getItem('osc_hide_titles')==='on'?'🏷️ ON':'🏷️ OFF';}
+htLabel();
+htBtn.onclick=function(){
+  if(localStorage.getItem('osc_hide_titles')==='on')localStorage.removeItem('osc_hide_titles');
+  else localStorage.setItem('osc_hide_titles','on');
+  htLabel();
+};
+var mv=document.getElementById('music-volume');
+mv.value=localStorage.getItem('osc_music_volume')||'0.5';
+mv.addEventListener('input',function(){localStorage.setItem('osc_music_volume',mv.value);});
 </script>
 </body>
 </html>
