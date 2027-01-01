@@ -5,7 +5,7 @@ anything but doing my homework.
 
 > *"It's like a fast server so you don't wait 27.63 hours for clicking a button!"* - match ⚡
 
-**Versión 5.0** · **777 episodios** · **44 filtros de show** · Actualizado el 31 de diciembre de 2026
+**Versión 5.0** · **821 episodios** · **45 filtros de show** · Actualizado el 31 de diciembre de 2026
 
 🌐 **Web:** https://alex2763loco.github.io/WOTOSC/
 
