@@ -32,6 +32,7 @@ function stopBgMusic() {
 }
 document.addEventListener('DOMContentLoaded', function() {
   if (localStorage.getItem('osc_hide_titles') === 'on') document.body.classList.add('hide-titles');
+  if (localStorage.getItem('osc_compact') === 'on') document.body.classList.add('compact');
   var btn = document.getElementById('bg-music-btn');
   if (!btn) return;
   btn.addEventListener('click', function() {
@@ -870,6 +871,16 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   document.addEventListener('DOMContentLoaded', function() {
+    var clockClicks = 0;
+    var clockBox = document.getElementById('clock-box');
+    if (clockBox) clockBox.addEventListener('click', function() {
+      clockClicks++;
+      if (clockClicks >= 7) {
+        clockClicks = 0;
+        burst(clockBox, ['🎉','⭐','📌','🍊','🎆']);
+        setTimeout(function(){ alert(window.oscLang === 'en' ? 'You found the easter egg! 🥚' : '¡Encontraste el easter egg! 🥚'); }, 600);
+      }
+    });
     tickClock();
     setInterval(tickClock, 1000);
     decorate(todaysCelebration(new Date()));
