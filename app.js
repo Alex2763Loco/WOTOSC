@@ -507,9 +507,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var searchInput = document.getElementById('search-input');
   if (searchInput) {
+    var secretAsked = false;
     searchInput.addEventListener('input', function(e) {
       searchQuery = e.target.value;
       applyFilters();
+      if (searchQuery.trim().toUpperCase() !== 'WOTOSC2027') { secretAsked = false; return; }
+      if (secretAsked) return;
+      var required = allEpisodes.filter(function(ep) { return ep.show === 'BFDI' || ep.show === 'II'; });
+      var watchedNow = [];
+      try { watchedNow = JSON.parse(localStorage.getItem('osc_watched') || '[]'); } catch(err) {}
+      var complete = required.length > 0 && required.every(function(ep) { return watchedNow.indexOf(ep.youtubeId) !== -1; });
+      if (!complete) return;
+      secretAsked = true;
+      var en = (localStorage.getItem('osc_lang') || 'es') === 'en';
+      var msg = en ? 'You are about to access something SECRET! Are you sure?' : 'Va a acceder a algo SECRETO! ¿Está seguro?';
+      if (window.confirm(msg)) {
+        sessionStorage.setItem('osc_secret_ok', '1');
+        window.location.href = 'recovery.html';
+      }
     });
   }
 
