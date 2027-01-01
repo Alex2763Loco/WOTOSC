@@ -114,7 +114,7 @@
   function applyTexts(){
     var t = T[lang];
     document.documentElement.lang = lang;
-    $('back-link').textContent=t.back; $('title').textContent=t.title; $('subtitle').textContent=t.subtitle;
+    $('back-link').textContent=t.back; $('title').innerHTML=t.title; $('subtitle').textContent=t.subtitle;
     $('h-appearance').textContent=t.appearance; $('t-theme').textContent=t.theme; $('d-theme').textContent=t.dTheme;
     $('t-effects').textContent=t.effects; $('d-effects').textContent=t.dEffects;
     $('t-lang').textContent=t.lang; $('d-lang').textContent=t.dLang; $('lang-btn').textContent=t.langBtn;
