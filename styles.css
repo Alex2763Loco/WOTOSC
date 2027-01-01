@@ -531,8 +531,3 @@ header p {
 
 .hide-titles .card h3 { display: none; }
 
-.compact .grid-container { grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.compact .card { padding: 8px; }
-.compact .card h3 { font-size: 0.75rem; height: 28px; }
-@media (max-width: 900px) { .compact .grid-container { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 600px) { .compact .grid-container { grid-template-columns: repeat(2, 1fr); } }

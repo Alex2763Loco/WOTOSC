@@ -57,8 +57,6 @@
       <button id="hide-watched-btn">🙈 OFF</button></div>
     <div class="row"><div><strong>Ocultar títulos</strong><p>Las tarjetas solo con miniatura, sin el título largo</p></div>
       <button id="hide-titles-btn">🏷️ OFF</button></div>
-    <div class="row"><div><strong>Modo compacto</strong><p>Tarjetas más chicas, más episodios por pantalla</p></div>
-      <button id="compact-btn">🧩 OFF</button></div>
   </section>
 
   <section>
@@ -184,14 +182,6 @@ htBtn.onclick=function(){
 var mv=document.getElementById('music-volume');
 mv.value=localStorage.getItem('osc_music_volume')||'0.5';
 mv.addEventListener('input',function(){localStorage.setItem('osc_music_volume',mv.value);});
-var cpBtn=document.getElementById('compact-btn');
-function cpLabel(){cpBtn.textContent=localStorage.getItem('osc_compact')==='on'?'🧩 ON':'🧩 OFF';}
-cpLabel();
-cpBtn.onclick=function(){
-  if(localStorage.getItem('osc_compact')==='on')localStorage.removeItem('osc_compact');
-  else localStorage.setItem('osc_compact','on');
-  cpLabel();
-};
 </script>
 </body>
 </html>
