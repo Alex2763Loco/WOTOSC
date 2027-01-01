@@ -893,19 +893,19 @@ document.addEventListener('mouseover', function(e) {
   window.oscLang = localStorage.getItem('osc_lang') || 'es';
   var T = {
     es: {subtitle:'¡El archivo definitivo de BFDI, II, ONE Y más!', menu:'Menú', account:'Cuenta',
-      config:'Configuración', more:'Más opciones', favs:'⭐ Ver Favoritos', watched:'✅ Ver Vistos',
+      config:'Configuración', more:'Más opciones', favs:'Ver Favoritos', watched:'Ver Vistos',
       volume:'🔊 Volumen de Interfaz:', episodes:'📊 Episodios', all:'Todos',
       search:'🔍 Buscar episodios por título...', themeLight:'☀️ Modo Claro', themeDark:'🌙 Modo Oscuro',
       sidebarTheme:'☀️ Cambiar Tema (Claro/Oscuro)', music:'🎵 Música de fondo: ',
       effectsOff:'✨ Quitar efectos', effectsOn:'✨ Poner efectos', lang:'🌐 Language: Español'},
     en: {subtitle:'The definitive archive of BFDI, II, ONE and more!', menu:'Menu', account:'Account',
-      config:'Settings', more:'More options', favs:'⭐ View Favorites', watched:'✅ View Watched',
+      config:'Settings', more:'More options', favs:'View Favorites', watched:'View Watched',
       volume:'🔊 Interface Volume:', episodes:'📊 Episodes', all:'All',
       search:'🔍 Search episodes by title...', themeLight:'☀️ Light Mode', themeDark:'🌙 Dark Mode',
       sidebarTheme:'☀️ Change Theme (Light/Dark)', music:'🎵 Background music: ',
       effectsOff:'✨ Remove effects', effectsOn:'✨ Add effects', lang:'🌐 Idioma: English'}
   };
-  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+  function setText(id, txt) { var el = document.getElementById(id); if (!el) return; var img = el.querySelector('img'); if (img) { el.innerHTML = ''; el.appendChild(img); el.appendChild(document.createTextNode(' ' + txt)); } else el.textContent = txt; }
   window.applyLang = function() {
     var t = T[window.oscLang] || T.es;
     document.documentElement.lang = window.oscLang;
