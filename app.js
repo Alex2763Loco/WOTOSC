@@ -17,7 +17,7 @@ function bgNext() {
   var p = bgAudio.play();
   if (p) p.catch(function() { setTimeout(function() { if (bgOn) bgNext(); }, 1000); });
   var np = document.getElementById('now-playing');
-  if (np) { np.textContent = '🎧 Ahora sonando: ' + t; np.style.display = 'block'; }
+  if (np) { np.textContent = (localStorage.getItem('osc_lang')==='en'?'🎧 Now playing: ':'🎧 Ahora sonando: ') + t; np.style.display = 'block'; }
 }
 bgAudio.addEventListener('error', function() { if (bgOn) setTimeout(bgNext, 1000); });
 bgAudio.addEventListener('ended', function() { if (bgOn) bgNext(); });
@@ -26,7 +26,7 @@ function stopBgMusic() {
   bgOn = false;
   bgAudio.pause();
   var b = document.getElementById('bg-music-btn');
-  if (b) b.textContent = '🎵 Música de fondo: OFF';
+  if (b) b.textContent = localStorage.getItem('osc_lang')==='en' ? '🎵 Background music: OFF' : '🎵 Música de fondo: OFF';
   var np = document.getElementById('now-playing');
   if (np) { np.textContent = ''; np.style.display = 'none'; }
 }
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (!btn) return;
   btn.addEventListener('click', function() {
     if (bgOn) { stopBgMusic(); }
-    else { bgOn = true; btn.textContent = '🎵 Música de fondo: ON'; bgNext(); }
+    else { bgOn = true; btn.textContent = localStorage.getItem('osc_lang')==='en' ? '🎵 Background music: ON' : '🎵 Música de fondo: ON'; bgNext(); }
     localStorage.setItem('osc_music_pref', bgOn ? 'on' : 'off');
   });
 });
@@ -193,12 +193,12 @@ function updateSidebarUserUI() {
     container.innerHTML = `
       <input type="file" id="avatar-input" accept="image/*" style="display: none;" onchange="changeAvatar(event)">
       <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-        <img id="user-avatar" src="${currentAvatarSrc}" onclick="document.getElementById('avatar-input').click()" title="Haz clic para cambiar foto" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #00ff66; cursor: pointer; flex-shrink: 0;" />
+        <img id="user-avatar" src="${currentAvatarSrc}" onclick="document.getElementById('avatar-input').click()" title="${localStorage.getItem('osc_lang')==='en'?'Click to change photo':'Haz clic para cambiar foto'}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #00ff66; cursor: pointer; flex-shrink: 0;" />
         <div>
-          <span id="user-name-display" onclick="toggleNameEdit()" style="cursor: pointer; font-weight: bold; font-size: 0.95rem; color: #fff;" title="Haz clic para cambiar nombre">${currentDisplayName}</span>
+          <span id="user-name-display" onclick="toggleNameEdit()" style="cursor: pointer; font-weight: bold; font-size: 0.95rem; color: #fff;" title="${localStorage.getItem('osc_lang')==='en'?'Click to change name':'Haz clic para cambiar nombre'}">${currentDisplayName}</span>
           <div id="edit-name-container" style="display: none; align-items: center; gap: 4px; margin-top: 4px;">
             <input type="text" id="user-name-edit" style="background: #222; color: #00ff66; border: 1px solid #00ff66; border-radius: 4px; padding: 2px 6px; font-size: 13px;">
-            <button onclick="saveCustomName()" class="theme-btn" style="padding: 2px 8px; font-size: 11px; cursor: pointer;">Guardar</button>
+            <button onclick="saveCustomName()" class="theme-btn" style="padding: 2px 8px; font-size: 11px; cursor: pointer;">${localStorage.getItem('osc_lang')==='en'?'Save':'Guardar'}</button>
           </div>
           <p style="margin: 2px 0 0; font-size: 0.8rem; color: #00ff66;">${localStorage.getItem('osc_lang')==='en'?'Connected with Google':'Conectado con Google'}</p>
         </div>
@@ -354,8 +354,8 @@ function renderEpisodes(episodesToRender) {
     var headerHTML =
       '<div class="card-header">' +
         '<h3>' + ep.title + '</h3>' +
-        '<button class="' + starClass + '" data-id="' + ep.youtubeId + '" title="Guardar en favoritos">' + starIcon + '</button>' +
-        '<button class="watched-btn" data-id="' + ep.youtubeId + '" title="Marcar como visto" style="background:none;border:none;cursor:pointer;font-size:1.1rem;opacity:' + (watchedIds.indexOf(ep.youtubeId) !== -1 ? '1' : '0.35') + '">✅</button>' +
+        '<button class="' + starClass + '" data-id="' + ep.youtubeId + '" title="'+(window.oscLang==='en'?'Save to favorites':'Guardar en favoritos')+'">' + starIcon + '</button>' +
+        '<button class="watched-btn" data-id="' + ep.youtubeId + '" title="'+(window.oscLang==='en'?'Mark as watched':'Marcar como visto')+'" style="background:none;border:none;cursor:pointer;font-size:1.1rem;opacity:' + (watchedIds.indexOf(ep.youtubeId) !== -1 ? '1' : '0.35') + '">✅</button>' +
       '</div>';
 
     // Miniatura ligera: el reproductor solo se crea al hacer clic (anti-lag)
