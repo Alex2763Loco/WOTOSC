@@ -53,9 +53,9 @@
       <button id="effects-btn">✨ Quitar efectos</button></div>
     <div class="row"><div><strong id="t-lang">Idioma</strong><p id="d-lang">Español o inglés</p></div>
       <button id="lang-btn">🌐 Language: Español</button></div>
-    <div class="row"><div><strong>Ocultar los ya vistos</strong><p>Esconde los episodios marcados con ✅</p></div>
+    <div class="row"><div><strong id="t-hide-watched">Ocultar los ya vistos</strong><p id="d-hide-watched">Esconde los episodios marcados con ✅</p></div>
       <button id="hide-watched-btn">🙈 OFF</button></div>
-    <div class="row"><div><strong>Ocultar títulos</strong><p>Las tarjetas solo con miniatura, sin el título largo</p></div>
+    <div class="row"><div><strong id="t-hide-titles">Ocultar títulos</strong><p id="d-hide-titles">Las tarjetas solo con miniatura, sin el título largo</p></div>
       <button id="hide-titles-btn">🏷️ OFF</button></div>
   </section>
 
@@ -65,7 +65,7 @@
       <input type="range" id="volume" min="0" max="1" step="0.05" value="0.15"></div>
     <div class="row"><div><strong id="t-music">Música de fondo</strong><p id="d-music">Kevin MacLeod, suena al entrar a wotOSC</p></div>
       <button id="music-btn">🎵 OFF</button></div>
-    <div class="row"><div><strong>Volumen de la música</strong><p>Qué tan fuerte suena la música de fondo</p></div>
+    <div class="row"><div><strong id="t-music-volume">Volumen de la música</strong><p id="d-music-volume">Qué tan fuerte suena la música de fondo</p></div>
       <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.5"></div>
   </section>
 
@@ -92,7 +92,7 @@
       effectsOff:'✨ Quitar efectos',effectsOn:'✨ Poner efectos',
       lang:'Idioma',dLang:'Español o inglés',langBtn:'🌐 Language: Español',
       sound:'🔊 Sonido',volume:'Volumen de interfaz',dVolume:'El «pop» de los botones y los videos',
-      music:'Música de fondo',dMusic:'Kevin MacLeod, suena al entrar a wotOSC',
+      music:'Música de fondo',dMusic:'Kevin MacLeod, suena al entrar a wotOSC',hideWatched:'Ocultar los ya vistos',dHideWatched:'Esconde los episodios marcados con ✅',hideTitles:'Ocultar títulos',dHideTitles:'Las tarjetas solo con miniatura, sin el título largo',musicVolume:'Volumen de la música',dMusicVolume:'Qué tan fuerte suena la música de fondo',
       activity:'📊 Tu actividad',favs:'⭐ Favoritos',watched:'✅ Episodios vistos',last:'▶ Continuar viendo',
       about:'📌 Acerca de wotOSC',total:'Episodios en el catálogo',version:'Versión'},
     en:{back:'← Back to wotOSC',title:'⚙️ Settings',subtitle:'Everything is saved in your browser automatically.',
@@ -101,7 +101,7 @@
       effectsOff:'✨ Remove effects',effectsOn:'✨ Add effects',
       lang:'Language',dLang:'Spanish or English',langBtn:'🌐 Idioma: English',
       sound:'🔊 Sound',volume:'Interface volume',dVolume:'The button «pop» and videos',
-      music:'Background music',dMusic:'Kevin MacLeod, plays when you enter wotOSC',
+      music:'Background music',dMusic:'Kevin MacLeod, plays when you enter wotOSC',hideWatched:'Hide watched',dHideWatched:'Hides episodes marked with ✅',hideTitles:'Hide titles',dHideTitles:'Cards with thumbnail only, no long title',musicVolume:'Music volume',dMusicVolume:'How loud the background music plays',
       activity:'📊 Your activity',favs:'⭐ Favorites',watched:'✅ Watched episodes',last:'▶ Continue watching',
       about:'📌 About wotOSC',total:'Episodes in the catalog',version:'Version'}
   };
@@ -120,6 +120,9 @@
     $('t-lang').textContent=t.lang; $('d-lang').textContent=t.dLang; $('lang-btn').textContent=t.langBtn;
     $('h-sound').textContent=t.sound; $('t-volume').textContent=t.volume; $('d-volume').textContent=t.dVolume;
     $('t-music').textContent=t.music; $('d-music').textContent=t.dMusic;
+    $('t-hide-watched').textContent=t.hideWatched; $('d-hide-watched').textContent=t.dHideWatched;
+    $('t-hide-titles').textContent=t.hideTitles; $('d-hide-titles').textContent=t.dHideTitles;
+    $('t-music-volume').textContent=t.musicVolume; $('d-music-volume').textContent=t.dMusicVolume;
     $('h-activity').textContent=t.activity; $('t-favs').textContent=t.favs;
     $('t-watched').textContent=t.watched; $('t-last').textContent=t.last;
     $('h-about').textContent=t.about; $('t-total').textContent=t.total; $('t-version').textContent=t.version;
