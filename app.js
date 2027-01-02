@@ -200,10 +200,10 @@ function updateSidebarUserUI() {
             <input type="text" id="user-name-edit" style="background: #222; color: #00ff66; border: 1px solid #00ff66; border-radius: 4px; padding: 2px 6px; font-size: 13px;">
             <button onclick="saveCustomName()" class="theme-btn" style="padding: 2px 8px; font-size: 11px; cursor: pointer;">Guardar</button>
           </div>
-          <p style="margin: 2px 0 0; font-size: 0.8rem; color: #00ff66;">'+(localStorage.getItem('osc_lang')==='en'?'Connected with Google':'Conectado con Google')+'</p>
+          <p style="margin: 2px 0 0; font-size: 0.8rem; color: #00ff66;">${localStorage.getItem('osc_lang')==='en'?'Connected with Google':'Conectado con Google'}</p>
         </div>
       </div>
-      <button id="sidebar-logout-btn" class="sidebar-option-btn" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); text-align: center;">'+(localStorage.getItem('osc_lang')==='en'?'Log out':'Cerrar Sesión')+'</button>
+      <button id="sidebar-logout-btn" class="sidebar-option-btn" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); text-align: center;">${localStorage.getItem('osc_lang')==='en'?'Log out':'Cerrar Sesión'}</button>
     `;
 
     document.getElementById('sidebar-logout-btn').addEventListener('click', function() {
