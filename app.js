@@ -200,10 +200,10 @@ function updateSidebarUserUI() {
             <input type="text" id="user-name-edit" style="background: #222; color: #00ff66; border: 1px solid #00ff66; border-radius: 4px; padding: 2px 6px; font-size: 13px;">
             <button onclick="saveCustomName()" class="theme-btn" style="padding: 2px 8px; font-size: 11px; cursor: pointer;">Guardar</button>
           </div>
-          <p style="margin: 2px 0 0; font-size: 0.8rem; color: #00ff66;">Conectado con Google</p>
+          <p style="margin: 2px 0 0; font-size: 0.8rem; color: #00ff66;">'+(localStorage.getItem('osc_lang')==='en'?'Connected with Google':'Conectado con Google')+'</p>
         </div>
       </div>
-      <button id="sidebar-logout-btn" class="sidebar-option-btn" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); text-align: center;">Cerrar Sesión</button>
+      <button id="sidebar-logout-btn" class="sidebar-option-btn" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.4); text-align: center;">'+(localStorage.getItem('osc_lang')==='en'?'Log out':'Cerrar Sesión')+'</button>
     `;
 
     document.getElementById('sidebar-logout-btn').addEventListener('click', function() {
@@ -895,13 +895,13 @@ document.addEventListener('mouseover', function(e) {
   window.oscLang = localStorage.getItem('osc_lang') || 'es';
   var T = {
     es: {subtitle:'¡El archivo definitivo de BFDI, II, ONE Y más!', menu:'Menú', account:'Cuenta',
-      config:'Configuración', more:'Más opciones', favs:'Ver Favoritos', watched:'Ver Vistos',
+      config:'Configuración', perfil:'Perfil', novedades:'Novedades', creditos:'Créditos', consultas:'Consultas con JN', ideas:'Sugerir ideas', more:'Más opciones', favs:'Ver Favoritos', watched:'Ver Vistos',
       volume:'🔊 Volumen de Interfaz:', episodes:'📊 Episodios', all:'Todos',
       search:'🔍 Buscar episodios por título...', themeLight:'☀️ Modo Claro', themeDark:'🌙 Modo Oscuro',
       sidebarTheme:'☀️ Cambiar Tema (Claro/Oscuro)', music:'🎵 Música de fondo: ',
       effectsOff:'✨ Quitar efectos', effectsOn:'✨ Poner efectos', lang:'🌐 Language: Español'},
     en: {subtitle:'The definitive archive of BFDI, II, ONE and more!', menu:'Menu', account:'Account',
-      config:'Settings', more:'More options', favs:'View Favorites', watched:'View Watched',
+      config:'Settings', perfil:'Profile', novedades:'News', creditos:'Credits', consultas:'Ask JN', ideas:'Suggest ideas', more:'More options', favs:'View Favorites', watched:'View Watched',
       volume:'🔊 Interface Volume:', episodes:'📊 Episodes', all:'All',
       search:'🔍 Search episodes by title...', themeLight:'☀️ Light Mode', themeDark:'🌙 Dark Mode',
       sidebarTheme:'☀️ Change Theme (Light/Dark)', music:'🎵 Background music: ',
@@ -913,6 +913,9 @@ document.addEventListener('mouseover', function(e) {
     document.documentElement.lang = window.oscLang;
     setText('subtitle', t.subtitle); setText('menu-title', t.menu);
     setText('account-title', t.account); setText('config-title', t.config);
+    setText('settings-link', t.config); setText('perfil-link', t.perfil);
+    setText('novedades-link', t.novedades); setText('creditos-link', t.creditos);
+    setText('ayuda-link', t.consultas); setText('ideas-link', t.ideas);
     setText('more-title', t.more); setText('favs-btn', t.favs);
     setText('watched-btn', t.watched); setText('volume-label', t.volume);
     setText('episodes-summary', t.episodes); setText('sidebar-theme-toggle', t.sidebarTheme);
