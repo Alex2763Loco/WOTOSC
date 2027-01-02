@@ -776,6 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
     '07-22':['¡Aniversario de wotOSC!','🎂🎉📌','#00e676']
   };
 
+  var EN_NAMES = {"¡Feliz Año Nuevo!": "Happy New Year!", "¡Feliz Nochevieja!": "Happy New Year's Eve!", "¡Feliz Nochebuena!": "Merry Christmas Eve!", "¡Feliz Navidad!": "Merry Christmas!", "¡Feliz San Valentín!": "Happy Valentine's Day!", "¡Feliz Halloween!": "Happy Halloween!", "Día de la Madre Tierra": "Earth Day", "Día Mundial del Libro": "World Book Day", "Día de Pi (3.14)": "Pi Day (3.14)", "Día Mundial del Agua": "World Water Day", "Día Mundial de los Océanos": "World Oceans Day", "Día Mundial de las Tortugas Marinas": "World Sea Turtle Day", "Día Mundial del Chocolate": "World Chocolate Day", "Día Mundial del Emoji": "World Emoji Day", "Día Internacional del Gato": "International Cat Day", "Día Internacional del Jazz": "International Jazz Day", "Día Mundial de la Creatividad": "World Creativity Day", "Día de las Bromas": "April Fools' Day", "¡Aniversario de wotOSC!": "wotOSC Anniversary!", "¡Feliz Día de la Independencia!": "Happy Independence Day!", "Día de Muertos": "Day of the Dead", "Día de la Revolución Mexicana": "Mexican Revolution Day", "Día de los Inocentes": "Holy Innocents' Day", "Día de las Madres": "Mother's Day", "¡Feliz Fiesta Nacional!": "Happy National Day!", "¡Feliz Día de la Patria!": "Happy Homeland Day!", "Batalla de Boyacá": "Battle of Boyacá", "¡Felices Fiestas Patrias!": "Happy Fiestas Patrias!", "Día de la Rebeldía Nacional": "National Rebellion Day"};
   function easterSunday(year) { // Computus: fecha de Pascua de cada ano
     var a = year % 19, b = Math.floor(year/100), c = year % 100;
     var d = Math.floor(b/4), e = b % 4, f = Math.floor((b+8)/25);
@@ -814,7 +815,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.documentElement.style.setProperty('--accent-color', celeb[2]);
     var banner = document.createElement('div');
     banner.id = 'celebration-banner';
-    banner.textContent = Array.from(celeb[1])[0] + ' ' + celeb[0];
+    banner.textContent = Array.from(celeb[1])[0] + ' ' + ((window.oscLang==='en' && EN_NAMES[celeb[0]]) ? EN_NAMES[celeb[0]] : celeb[0]);
     var header = document.querySelector('header');
     if (header) header.appendChild(banner);
     var emojis = Array.from(celeb[1]);
@@ -830,7 +831,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var play = document.createElement('a');
     play.id = 'celebration-play';
     play.href = 'juego.html';
-    play.textContent = '🎮 ¿Jugar?';
+    play.textContent = window.oscLang==='en' ? '🎮 Play?' : '🎮 ¿Jugar?';
     document.body.appendChild(play);
   }
 
